@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aurélia Grand Hotel — Rooms & Suites</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="page-fade">
+
+
+    <!-- NAV -->
+    <nav>
+        <a href="index.html" class="nav-logo">
+            <div class="logo-icon">✦</div>
+            <div class="logo-text">Aurélia <span>Grand</span></div>
+        </a>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="rooms.html" class="active">Rooms</a>
+            <a href="booking.html">Booking</a>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="booking.html" class="nav-cta">Book Now</a>
+        </div>
+        <div class="hamburger" id="hamburger">
+            <span></span><span></span><span></span>
+        </div>
+    </nav>
+    <div class="mobile-menu" id="mobileMenu">
+        <a href="index.html">Home</a>
+        <a href="rooms.html">Rooms</a>
+        <a href="booking.html">Booking</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="booking.html" style="color:var(--gold)">Book Now →</a>
+    </div>
+
+    <!-- PAGE HERO -->
+    <div class="page-hero">
+        <div class="section-tag">✦ Accommodations</div>
+        <h1 class="section-title">Rooms &amp; Suites</h1>
+        <p class="section-subtitle">From intimate classic rooms to expansive penthouse suites, every space is a
+            masterpiece of design and comfort.</p>
+    </div>
+
+    <!-- FILTERS -->
+    <div class="filters-bar">
+        <span class="filter-label">Filter:</span>
+        <button class="filter-btn active" data-filter="all">All Rooms</button>
+        <button class="filter-btn" data-filter="Single">Single</button>
+        <button class="filter-btn" data-filter="Double">Double</button>
+        <button class="filter-btn" data-filter="Deluxe">Deluxe</button>
+        <button class="filter-btn" data-filter="Suite">Suite</button>
+        <span class="filter-label" style="margin-left:auto">Sort by price:</span>
+        <select class="filter-select" id="priceSort">
+            <option value="default">Default</option>
+            <option value="asc">Low to High</option>
+            <option value="desc">High to Low</option>
+        </select>
+    </div>
+
+    <!-- ROOMS GRID -->
+    <section style="padding-top:3rem">
+        <div id="roomsContainer" class="rooms-list-grid"></div>
+        <div id="noResults" class="empty-state hidden">
+            <div class="icon">🔍</div>
+            <h3>No Rooms Found</h3>
+            <p>Try adjusting your filters to find the perfect room.</p>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <div class="logo-text">Aurélia <span>Grand</span></div>
+                <p>A sanctuary of timeless luxury, impeccable service, and unforgettable memories.</p>
+            </div>
+            <div class="footer-col">
+                <h5>Navigate</h5>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="rooms.html">Rooms & Suites</a></li>
+                    <li><a href="booking.html">Make a Booking</a></li>
+                    <li><a href="dashboard.html">My Dashboard</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h5>Contact</h5>
+                <ul>
+                    <li><a href="#">📍 12 Grand Boulevard</a></li>
+                    <li><a href="#">📞 +1 (800) 928-4521</a></li>
+                    <li><a href="#">✉️ stay@aureliagrand.com</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h5>Policies</h5>
+                <ul>
+                    <li><a href="#">Cancellation Policy</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms of Service</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span>© 2025 Aurélia Grand Hotel. All rights reserved.</span>
+            <div class="footer-divider"></div>
+            <span>Privacy · Terms · Accessibility</span>
+        </div>
+    </footer>
+
+    <script src="hotel.js "></script>
+    <script>
+        initNav();
+        let currentFilter = 'all';
+        let currentSort = 'default';
+
+        function renderRooms() {
+            let rooms = [...ROOMS];
+            if (currentFilter !== 'all') rooms = rooms.filter(r => r.type === currentFilter);
+            if (currentSort === 'asc') rooms.sort((a, b) => a.price - b.price);
+            if (currentSort === 'desc') rooms.sort((a, b) => b.price - a.price);
+
+            const container = document.getElementById('roomsContainer');
+            const noResults = document.getElementById('noResults');
+
+            if (rooms.length === 0) {
+                container.innerHTML = '';
+                noResults.classList.remove('hidden');
+                return;
+            }
+            noResults.classList.add('hidden');
+            container.innerHTML = rooms.map(room => `
+      <div class="room-list-card" style="display:flex;flex-direction:column">
+        <div class="room-card-img" style="height:220px">
+          <img src="${room.image}" alt="${room.name}" loading="lazy" style="width:100%;height:100%;object-fit:cover">
+          ${room.badge ? `<span class="room-badge">${room.badge}</span>` : ''}
+        </div>

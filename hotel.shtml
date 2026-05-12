@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aurélia Grand Hotel — Home</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏨</text></svg>">
+</head>
+
+<body class="page-fade">
+
+    <!-- NAV -->
+    <nav>
+        <a href="index.html" class="nav-logo">
+            <div class="logo-icon">✦</div>
+            <div class="logo-text">Aurélia <span>Grand</span></div>
+        </a>
+        <div class="nav-links">
+            <a href="index.html" class="active">Home</a>
+            <a href="rooms.html">Rooms</a>
+            <a href="booking.html">Booking</a>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="booking.html" class="nav-cta">Book Now</a>
+        </div>
+        <div class="hamburger" id="hamburger">
+            <span></span><span></span><span></span>
+        </div>
+    </nav>
+
+    <!-- MOBILE MENU -->
+    <div class="mobile-menu" id="mobileMenu">
+        <a href="index.html">Home</a>
+        <a href="rooms.html">Rooms</a>
+        <a href="booking.html">Booking</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="booking.html" style="color:var(--gold)">Book Now →</a>
+    </div>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-content">
+            <div class="hero-eyebrow">Established 1924 · Luxury Collection</div>
+            <h1>Where <em>Luxury</em><br>Becomes Memory</h1>
+            <p>Experience the timeless elegance of Aurélia Grand — a sanctuary of bespoke hospitality nestled in the
+                heart of the city.</p>
+            <div class="hero-btns">
+                <a href="booking.html" class="btn-primary">Reserve Your Suite</a>
+                <a href="rooms.html" class="btn-outline">Explore Rooms</a>
+            </div>
+        </div>
+        <div class="hero-scroll" onclick="document.getElementById('stats').scrollIntoView({behavior:'smooth'})">
+            <span>↓</span>
+            <small>Discover</small>
+        </div>
+    </section>
+
+    <!-- STATS -->
+    <div class="stats-bar" id="stats">
+        <div class="stat-item">
+            <div class="stat-number" data-count="98">0</div>
+            <div class="stat-label">Luxury Suites</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-number" data-count="24">0</div>
+            <div class="stat-label">Years of Excellence</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-number" data-suffix="k" data-count="47">0</div>
+            <div class="stat-label">Happy Guests</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-number" data-count="5">0</div>
+            <div class="stat-label">Star Rating</div>
+        </div>
+    </div>
+
+    <!-- FEATURED ROOMS -->
+    <section id="rooms">
+        <div class="section-header">
+            <div class="section-tag">✦ Our Accommodations</div>
+            <h2 class="section-title">Curated Rooms<br>& Suites</h2>
+            <p class="section-subtitle">Each room tells its own story — designed to envelop you in comfort from the
+                moment you arrive.</p>
+        </div>
+        <div class="rooms-grid" id="homeRoomsGrid"></div>
+        <div class="text-center mt-2">
+            <a href="rooms.html" class="btn-outline" style="display:inline-block">View All Rooms →</a>
+        </div>
+    </section>
+
+    <!-- AMENITIES -->
+    <section class="amenities-section">
+        <div class="section-header center">
+            <div class="section-tag">✦ Hotel Facilities</div>
+            <h2 class="section-title">Everything You Desire</h2>
+            <p class="section-subtitle">World-class amenities crafted to elevate every moment of your stay.</p>
+        </div>
+        <div class="amenities-grid">
+            <div class="amenity-card">
+                <div class="amenity-icon">🍽️</div>
+                <h4>Fine Dining</h4>
+                <p>Michelin-starred cuisine by Chef Antoine Duval</p>
+            </div>
+            <div class="amenity-card">
+                <div class="amenity-icon">🏊</div>
+                <h4>Infinity Pool</h4>
+                <p>Heated rooftop pool with panoramic views</p>
+            </div>
+            <div class="amenity-card">
+                <div class="amenity-icon">💆</div>
+                <h4>Spa & Wellness</h4>
+                <p>Full-service spa with 18 treatment rooms</p>
+            </div>
+            <div class="amenity-card">
+                <div class="amenity-icon">🍸</div>
+                <h4>Cocktail Lounge</h4>
+                <p>Bespoke cocktails by award-winning mixologists</p>
+            </div>
+            <div class="amenity-card">
+                <div class="amenity-icon">🧘</div>
+                <h4>Yoga Studio</h4>
+                <p>Daily sessions with certified instructors</p>
+            </div>
+            <div class="amenity-card">
+                <div class="amenity-icon">🚗</div>
+                <h4>Valet Parking</h4>
+                <p>Complimentary valet for all guests</p>
+            </div>
+            <div class="amenity-card">
+                <div class="amenity-icon">✈️</div>
+                <h4>Airport Transfer</h4>
+                <p>Private chauffeur to and from the airport</p>
+            </div>
+            <div class="amenity-card">
+                <div class="amenity-icon">📚</div>
+                <h4>Library Lounge</h4>
+                <p>A curated collection for the literary traveller</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section>
+        <div class="section-header center">
+            <div class="section-tag">✦ Guest Stories</div>
+            <h2 class="section-title">Words From<br>Our Guests</h2>
+        </div>
+        <div class="testimonials-grid">
+            <div class="testimonial-card">
+                <div class="stars">★★★★★</div>
+                <blockquote>"The Presidential Suite was beyond anything I've experienced. The butler service, the view,
+                    the
